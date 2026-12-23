@@ -13,6 +13,7 @@ A portable Model Context Protocol server that connects Claude Code, Codex, Antig
 - Run/stop project, save/scan filesystem, debug output, and validation hooks.
 - Dependency-free procedural `.glb` writer as a foundation for richer asset generators.
 - Reusable FPS vertical-slice foundation for local auth, lobbies, matchmaking, player movement, weapons, game rules, and bots.
+- Standard MCP prompt `godot-game-builder` for genre-aware design, recoil/reload behavior, rich colored environments, building interiors, map composition, abilities, settings, UI flows, and visual/gameplay quality gates.
 - Example configurations for Claude Code, Codex, and Antigravity.
 
 ## Quick start
@@ -29,6 +30,8 @@ The default bridge URL is `http://127.0.0.1:38765`. Override it with `GODOT_MCP_
 ## Available tools
 
 `godot_status`, `godot_project_files`, `godot_read_file`, `godot_write_file`, `godot_run_project`, `godot_stop_project`, `godot_scene_snapshot`, `godot_debug_output`, `godot_validate_project`, `godot_create_box_glb`, and `godot_editor_command`.
+
+The MCP prompt `godot-game-builder` can be loaded through `prompts/list` and `prompts/get`. It teaches the agent to choose systems based on the requested genre instead of blindly adding FPS mechanics to every game, and explicitly rejects unfinished single-color box maps as a final result.
 
 ## Agent operating guidance
 

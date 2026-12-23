@@ -1,9 +1,12 @@
 """Dependency-free MCP stdio server that proxies tools to the Godot editor bridge."""
 import base64, json, os, sys, urllib.error, urllib.request, urllib.parse
+from pathlib import Path
 from .glb import box_glb
 
 URL = os.environ.get("GODOT_MCP_URL", "http://127.0.0.1:38765").rstrip("/")
 TOKEN = os.environ.get("GODOT_MCP_TOKEN", "change-me")
+
+PROMPT_FILE = Path(__file__).resolve().parent / "prompts" / "godot-game-builder.md"
 
 TOOLS = [
  {"name":"godot_status","description":"Check the connected Godot editor and project status.","inputSchema":{"type":"object","properties":{}}},
@@ -60,6 +63,12 @@ def main():
             if method == "initialize": response(i,{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"godot-mcp-server","version":"0.1.0"}})
             elif method == "notifications/initialized": pass
             elif method == "tools/list": response(i,{"tools":TOOLS})
+            elif method == "prompts/list": response(i,{"prompts":[{"name":"godot-game-builder","description":"Reusable quality and design guidance for building genre-appropriate Godot games without placeholder map slop."}]})
+            elif method == "prompts/get":
+                p=req.get("params",{}); name=p.get("name")
+                if name != "godot-game-builder": raise ValueError(f"Unknown prompt: {name}")
+                text=PROMPT_FILE.read_text(encoding="utf-8")
+                response(i,{"description":"Godot game-builder design and quality guidance","messages":[{"role":"user","content":{"type":"text","text":text}}]})
             elif method == "tools/call":
                 p=req.get("params",{}); result=call_tool(p["name"],p.get("arguments",{}))
                 response(i,{"content":[{"type":"text","text":json.dumps(result,indent=2)}],"isError":False})
