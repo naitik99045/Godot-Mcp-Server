@@ -31,7 +31,7 @@ The default bridge URL is `http://127.0.0.1:38765`. Override it with `GODOT_MCP_
 
 `godot_status`, `godot_project_files`, `godot_read_file`, `godot_write_file`, `godot_run_project`, `godot_stop_project`, `godot_scene_snapshot`, `godot_debug_output`, `godot_validate_project`, `godot_create_box_glb`, and `godot_editor_command`.
 
-The MCP prompt `godot-game-builder` can be loaded through `prompts/list` and `prompts/get`. It teaches the agent to choose systems based on the requested genre instead of blindly adding FPS mechanics to every game, and explicitly rejects unfinished single-color box maps as a final result.
+The MCP prompt `godot-game-builder` can be loaded through `prompts/list` and `prompts/get`. It teaches the agent to choose systems based on the requested genre instead of blindly adding FPS mechanics to every game, and explicitly rejects unfinished single-color box maps as a final result. It now includes sports/football, open-world, RPG, strategy, racing, platformer, survival, horror, puzzle, MMO/co-op, and Android/mobile production guidance.
 
 ## Agent operating guidance
 
