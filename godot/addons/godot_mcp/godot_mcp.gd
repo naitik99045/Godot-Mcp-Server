@@ -59,7 +59,7 @@ func _route(method: String, path: String, q: Dictionary, data: Dictionary) -> Di
     if path == "/editor-command": return _command(data.get("command",""))
     if path == "/scene": return _scene_snapshot(bool(data.get("screenshot",false)))
     if path == "/debug": return {"lines":output_lines}
-    if path == "/validate": return {"ok":true,"message":"Editor-side validation requested; use Godot headless CI for authoritative errors."}
+    if path == "/validate": return _validate_project()
     if path == "/asset/glb" and method == "POST": return _write_binary(data.get("path",""), Marshalls.base64_to_raw(data.get("data","")))
     return {"error":"unknown endpoint"}
 
@@ -71,6 +71,12 @@ func _command(command: String) -> Dictionary:
         "scan_filesystem": editor.get_resource_filesystem().scan()
         _: return {"error":"unsupported editor command"}
     return {"ok":true,"command":command}
+
+func _validate_project() -> Dictionary:
+    var output: Array = []
+    var project_path := ProjectSettings.globalize_path("res://")
+    var exit_code := OS.execute("godot", ["--headless", "--path", project_path, "--editor", "--quit"], output, true, true)
+    return {"ok": exit_code == 0, "exit_code": exit_code, "output": output}
 
 func _query(target: String) -> Dictionary:
     var result := {}; var parts := target.split("?")

@@ -11,7 +11,8 @@ A portable Model Context Protocol server that connects Claude Code, Codex, Antig
 - Safe `res://` file reads/writes and project file listing.
 - Scene tree inspection and optional editor viewport screenshot path.
 - Run/stop project, save/scan filesystem, debug output, and validation hooks.
-- Dependency-free procedural box `.glb` writer as a foundation for richer asset generators.
+- Dependency-free procedural `.glb` writer as a foundation for richer asset generators.
+- Reusable FPS vertical-slice foundation for local auth, lobbies, matchmaking, player movement, weapons, game rules, and bots.
 - Example configurations for Claude Code, Codex, and Antigravity.
 
 ## Quick start
@@ -34,6 +35,8 @@ The default bridge URL is `http://127.0.0.1:38765`. Override it with `GODOT_MCP_
 For 2D or 3D game creation, agents should first inspect the existing project and Godot version, make small atomic changes, scan imports, run the project, inspect debug output, and only then continue. For 3D assets, create `.glb` files under `res://assets/`, verify the import in Godot, and instance them from a scene/script. Keep generated code idiomatic GDScript, use explicit node paths, and never overwrite unrelated user files.
 
 See [docs/architecture.md](docs/architecture.md) for the security and lifecycle design.
+
+For the FPS-specific systems and production multiplayer boundary, see [docs/fps-foundation.md](docs/fps-foundation.md) and [docs/agent-fps-workflow.md](docs/agent-fps-workflow.md). These modules are original starter systems and local mocks; online authentication, matchmaking, authoritative servers, persistence, anti-cheat, and commercial-quality art still require real services and testing.
 
 ## Development
 
