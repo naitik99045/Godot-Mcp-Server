@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "godot-mcp-server"
+version = "0.1.0"
+description = "MCP server and Godot editor bridge for AI-assisted 2D and 3D game development"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Godot MCP Server contributors"}]
+dependencies = []
+
+[project.scripts]
+godot-mcp-server = "godot_mcp_server.server:main"

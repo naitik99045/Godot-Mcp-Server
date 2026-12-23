@@ -1,0 +1,5 @@
+[mcp_servers.godot]
+command = "python3"
+args = ["-m", "godot_mcp_server"]
+[mcp_servers.godot.env]
+GODOT_MCP_TOKEN = "change-me"
